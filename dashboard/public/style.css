@@ -1,0 +1,55 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #0b1012;
+  color: #e8f2ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #12312d 0, #0b1012 55%);
+}
+.shell { width: min(680px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0; }
+header { margin-bottom: 64px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 3px; }
+.brand-icon {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 11px; background: #54d6b0; color: #092019; font-size: 20px;
+}
+.muted, .hint { color: #91a49e; }
+.panel {
+  padding: 36px; border: 1px solid #263b36; border-radius: 20px;
+  background: #101a19; box-shadow: 0 24px 80px #0005;
+}
+.eyebrow { color: #54d6b0; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+h1 { margin: 12px 0; font-size: clamp(28px, 6vw, 40px); letter-spacing: -1.5px; }
+p { line-height: 1.65; }
+form { display: grid; gap: 18px; margin-top: 28px; }
+label { display: grid; gap: 8px; color: #c5d5cf; font-size: 13px; font-weight: 650; }
+input {
+  width: 100%; padding: 13px 14px; border: 1px solid #304740;
+  border-radius: 10px; background: #0a1210; color: #fff; font: inherit;
+}
+input:focus { outline: 2px solid #54d6b0; border-color: transparent; }
+button, .button {
+  display: inline-flex; justify-content: center; align-items: center;
+  padding: 14px 18px; border: 0; border-radius: 10px;
+  background: #54d6b0; color: #082019; font-weight: 800;
+  text-decoration: none; cursor: pointer; font-size: 14px;
+}
+button:hover, .button:hover { filter: brightness(1.08); }
+.secondary { margin-top: 22px; background: #263a34; color: #e8f2ef; }
+.hint { margin-top: 22px; font-size: 12px; }
+code { color: #7be2c1; overflow-wrap: anywhere; }
+.error { padding: 12px; border-radius: 9px; background: #512626; color: #ffd5d5; }
+.account { display: grid; gap: 16px; margin: 28px 0; }
+.account div { display: grid; gap: 5px; padding-bottom: 13px; border-bottom: 1px solid #263b36; }
+.account strong { overflow-wrap: anywhere; }
+.notice { padding: 17px; border: 1px solid #31584c; border-radius: 12px; background: #142b25; }
+.notice p { margin-bottom: 0; color: #a9c4b9; font-size: 13px; }
+footer { margin-top: 48px; color: #657a72; text-align: center; font-size: 12px; }
+@media (max-width: 520px) {
+  .panel { padding: 24px; }
+  header { margin-bottom: 40px; }
+}

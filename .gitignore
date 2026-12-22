@@ -1,2 +1,6 @@
 .env
 node_modules/
+
+# NexusBot dashboard runtime secrets
+dashboard/data/
+dashboard/node_modules/
