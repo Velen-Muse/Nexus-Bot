@@ -1,0 +1,141 @@
+{
+  "version": 3,
+  "guilds": {
+    "1578378987694981120": {
+      "settings": {
+        "prefix": "n!",
+        "modRoles": [
+          "1578379891001262080",
+          "1578379841944682496",
+          "1578379864409374721"
+        ],
+        "channels": {
+          "welcome": "<#1578379243245535232>",
+          "goodbye": "<#1579610132558381056>",
+          "modLog": "1579610331305476097",
+          "automodLog": "1579610615477960704",
+          "suggestions": "<#1578379559215038466>",
+          "announcements": "<#1578379422006771712>",
+          "levels": "1579612282701217792",
+          "starboard": "1579612394970152960",
+          "reports": "<#1579610704464314368>"
+        },
+        "welcomeMessage": "Welcome {user} to **{server}**!",
+        "goodbyeMessage": "{username} has left the server.",
+        "automod": {
+          "enabled": true,
+          "spam": true,
+          "duplicate": true,
+          "mentions": true,
+          "caps": true,
+          "invites": true,
+          "links": false,
+          "blockedWords": [],
+          "exemptChannels": [],
+          "exemptRoles": [],
+          "exemptUsers": [],
+          "maxMessages": 5,
+          "intervalSeconds": 7,
+          "maxMentions": 5,
+          "capsPercent": 75,
+          "minCapsLength": 12,
+          "punishment": "warn",
+          "warnThreshold": 3,
+          "timeoutMinutes": 10
+        },
+        "xpEnabled": true,
+        "economyEnabled": true,
+        "levelRewards": {},
+        "modUsers": [
+          "1578377455410872321"
+        ],
+        "tempVoice": {
+          "creatorChannelId": "1579756793393840129",
+          "categoryId": "1579756739153100800"
+        }
+      },
+      "users": {
+        "1578377455410872321": {
+          "username": "ItsNebu_",
+          "coins": 299,
+          "xp": 331,
+          "lastXP": 1796715626352,
+          "lastDaily": 1796630449686,
+          "dailyStreak": 0
+        }
+      },
+      "warnings": {},
+      "daily": {},
+      "work": {},
+      "inventory": {},
+      "suggestions": {},
+      "polls": {},
+      "starboard": {},
+      "cases": [],
+      "messageHistory": {},
+      "reactionRoles": {
+        "1579756179402260480": {
+          "🎮": {
+            "channelId": "1579405006468022272",
+            "roleId": "1579755957724905472"
+          }
+        }
+      },
+      "tempVoiceChannels": {
+        "1579761186046476288": {
+          "ownerId": "1578377455410872321",
+          "createdAt": 1796714817333,
+          "locked": false
+        },
+        "1579762226380668928": {
+          "ownerId": "1578377455410872321",
+          "createdAt": 1796715065369,
+          "locked": false,
+          "userLimit": 0,
+          "panelMessageId": "1579762226791710720"
+        },
+        "1579763319353376768": {
+          "ownerId": "1578377455410872321",
+          "createdAt": 1796715325953,
+          "locked": false,
+          "userLimit": 0,
+          "panelMessageId": "1579763319760224256"
+        },
+        "1579763840294322177": {
+          "ownerId": "1578377455410872321",
+          "createdAt": 1796715451205,
+          "locked": false,
+          "userLimit": 0,
+          "panelMessageId": "1579763845138743296",
+          "manualJoinUntil": 1796716051584
+        },
+        "1579765476232265733": {
+          "ownerId": "1578377455410872321",
+          "createdAt": 1796715841514,
+          "locked": false,
+          "userLimit": 0,
+          "panelMessageId": "1579765482284646400",
+          "manualJoinUntil": 1796716441928
+        },
+        "1579765838750154752": {
+          "ownerId": "1578377455410872321",
+          "createdAt": 1796715926631,
+          "locked": false,
+          "userLimit": 0,
+          "panelMessageId": "1579765839190556672",
+          "manualJoinUntil": 1796716526976
+        },
+        "1579769566114873345": {
+          "ownerId": "1578377455410872321",
+          "createdAt": 1796716819840,
+          "locked": false,
+          "userLimit": 0,
+          "panelMessageId": "1579769585370923008"
+        }
+      }
+    }
+  },
+  "migratedLegacy": true,
+  "cases": {},
+  "counters": {}
+}

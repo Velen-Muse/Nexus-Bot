@@ -1,0 +1,209 @@
+import { saveDB } from './store.js';
+import { canModerate } from './moderation.js';
+
+const voiceUsers = new Map();
+
+function stateValue(state, camel, snake) {
+  return state?.[camel] ?? state?.[snake] ?? null;
+}
+
+function getConfig(data) {
+  data.settings.tempVoice ||= { creatorChannelId: null, categoryId: null };
+  data.tempVoiceChannels ||= {};
+  return data.settings.tempVoice;
+}
+
+async function fetchChannel(guild, channelId) {
+  const channels = await guild.fetchChannels();
+  return channels.find(channel => channel.id === channelId) || null;
+}
+
+async function deleteIfEmpty(guild, guildId, channelId, data) {
+  const tracked = data.tempVoiceChannels[channelId];
+  if (!tracked) return;
+
+  try {
+    const channels = await guild.fetchChannels();
+    const channel = channels.find(item => item.id === channelId);
+    if (!channel) {
+      delete data.tempVoiceChannels[channelId];
+      saveDB();
+      return;
+    }
+
+    const occupants = [...voiceUsers.entries()].filter(([key, value]) =>
+      key.startsWith(`${guildId}:`) && value === channelId
+    );
+
+    if (occupants.length === 0) {
+      await channel.delete();
+      delete data.tempVoiceChannels[channelId];
+      saveDB();
+      console.log(`[NEXUS] Removed empty temporary voice channel ${channelId}`);
+    }
+  } catch (error) {
+    console.error('[NEXUS] Temporary channel cleanup failed:', error.message);
+  }
+}
+
+export async function handleVoiceState(client, state) {
+  try {
+    const guildId = stateValue(state, 'guildId', 'guild_id');
+    const userId = stateValue(state, 'userId', 'user_id');
+    const newChannelId = stateValue(state, 'channelId', 'channel_id');
+    if (!guildId || !userId || userId === client.user?.id) return;
+
+    const key = `${guildId}:${userId}`;
+    const oldChannelId = voiceUsers.get(key) || null;
+    if (newChannelId) voiceUsers.set(key, newChannelId);
+    else voiceUsers.delete(key);
+
+    const guild = client.guilds.get(guildId);
+    if (!guild) return;
+
+    const data = (await import('./store.js')).getGuild(guildId);
+    const config = getConfig(data);
+
+    if (newChannelId && newChannelId === config.creatorChannelId) {
+      const member = state.member || await guild.fetchMember(userId);
+      const username = member.user?.username || 'Member';
+      const name = `${username}'s room`.slice(0, 100);
+
+      const channel = await guild.createChannel({
+        name,
+        type: 2,
+        parentId: config.categoryId || undefined
+      });
+
+      data.tempVoiceChannels[channel.id] = {
+        ownerId: userId,
+        createdAt: Date.now(),
+        locked: false
+      };
+      saveDB();
+
+      await member.move(channel.id);
+      voiceUsers.set(key, channel.id);
+      console.log(`[NEXUS] Created temporary voice channel ${channel.id} for ${username}`);
+    }
+
+    if (oldChannelId && oldChannelId !== newChannelId && data.tempVoiceChannels[oldChannelId]) {
+      await deleteIfEmpty(guild, guildId, oldChannelId, data);
+    }
+  } catch (error) {
+    console.error('[NEXUS] Temporary voice event error:', error);
+  }
+}
+
+export async function handleTempVoiceCommand(message, guildData, guildId, client) {
+  const prefix = guildData.settings.prefix || 'n!';
+  const parts = message.content.slice(prefix.length).trim().split(/\s+/);
+  if (parts[0]?.toLowerCase() !== 'tempvoice') return false;
+
+  const sub = parts[1]?.toLowerCase();
+  const args = parts.slice(2);
+  const config = getConfig(guildData);
+
+  if (sub === 'setup') {
+    if (!(await canModerate(message, guildData))) return true;
+    const creatorId = args[0]?.match(/^<#(\d+)>$/)?.[1] || args[0];
+    const categoryId = args[1]?.match(/^<#(\d+)>$/)?.[1] || args[1];
+    if (!creatorId || !categoryId) {
+      await message.reply('Usage: `n!tempvoice setup <creator voice channel ID> <category ID>`');
+      return true;
+    }
+    try {
+      const guild = client.guilds.get(guildId);
+      const channels = await guild.fetchChannels();
+      const creator = channels.find(channel => channel.id === creatorId);
+      const category = channels.find(channel => channel.id === categoryId);
+      if (!creator?.isVoice?.()) throw new Error('The creator channel must be a voice channel.');
+      if (!category?.isCategory?.()) throw new Error('The parent must be a category channel.');
+
+      config.creatorChannelId = creatorId;
+      config.categoryId = categoryId;
+      saveDB();
+      await message.reply('Temporary voice channels are configured. Joining the creator channel will now create a personal room.');
+    } catch (error) {
+      await message.reply(`Setup failed: ${error.message}`);
+    }
+    return true;
+  }
+
+  if (sub === 'help' || !sub) {
+    await message.reply(
+      '**Temporary Voice Commands**\n' +
+      '`n!tempvoice setup <creator channel ID> <category ID>` — Admin setup\n' +
+      '`n!tempvoice rename <name>` — Rename your room\n' +
+      '`n!tempvoice limit <0-99>` — Set the user limit (0 = unlimited)\n' +
+      '`n!tempvoice lock` / `unlock` — Control joining\n' +
+      '`n!tempvoice claim` — Claim an unowned room\n' +
+      '`n!tempvoice delete` — Delete your room'
+    );
+    return true;
+  }
+
+  const currentChannelId = voiceUsers.get(`${guildId}:${message.author.id}`);
+  const room = currentChannelId ? guildData.tempVoiceChannels[currentChannelId] : null;
+  if (!room) {
+    await message.reply('Join a temporary voice room first to use that command.');
+    return true;
+  }
+
+  if (sub === 'claim') {
+    room.ownerId = message.author.id;
+    saveDB();
+    await message.reply('You now own this temporary voice channel.');
+    return true;
+  }
+
+  if (room.ownerId !== message.author.id) {
+    await message.reply('Only the owner of this temporary voice channel can manage it. Use `n!tempvoice claim` if its owner has left.');
+    return true;
+  }
+
+  try {
+    const guild = client.guilds.get(guildId);
+    const channel = await fetchChannel(guild, currentChannelId);
+    if (!channel) throw new Error('The room could not be found.');
+
+    if (sub === 'rename') {
+      const name = args.join(' ').trim();
+      if (!name) {
+        await message.reply('Usage: `n!tempvoice rename <new name>`');
+        return true;
+      }
+      await channel.edit({ name: name.slice(0, 100) });
+      await message.reply('Your voice channel has been renamed.');
+    } else if (sub === 'limit') {
+      const limit = Number(args[0]);
+      if (!Number.isInteger(limit) || limit < 0 || limit > 99) {
+        await message.reply('Usage: `n!tempvoice limit <0-99>`');
+        return true;
+      }
+      await channel.edit({ userLimit: limit });
+      await message.reply(`Voice channel limit set to ${limit === 0 ? 'unlimited' : limit}.`);
+    } else if (sub === 'lock' || sub === 'unlock') {
+      const everyoneId = guildId;
+      if (sub === 'lock') {
+        await channel.permissionOverwrites.edit(everyoneId, { type: 0, deny: ['Connect'] });
+        room.locked = true;
+      } else {
+        await channel.permissionOverwrites.edit(everyoneId, { type: 0, allow: ['Connect'] });
+        room.locked = false;
+      }
+      saveDB();
+      await message.reply(sub === 'lock' ? 'Your room is now locked.' : 'Your room is now unlocked.');
+    } else if (sub === 'delete') {
+      await channel.delete();
+      delete guildData.tempVoiceChannels[currentChannelId];
+      saveDB();
+      await message.reply('Your temporary voice channel has been deleted.');
+    } else {
+      await message.reply('Unknown subcommand. Use `n!tempvoice help`.');
+    }
+  } catch (error) {
+    await message.reply(`That action failed: ${error.message}`);
+  }
+  return true;
+}
