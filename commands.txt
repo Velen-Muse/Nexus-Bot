@@ -1,0 +1,100 @@
+# ✦ NEXUS — Command Centre
+
+Welcome to **NEXUS**, your all-in-one server companion for moderation, community management, entertainment and more.
+
+Whether you're managing your server, engaging with your community, or simply having fun, NEXUS has you covered.
+
+> **Quick tip:** Use `n!help` at any time to view the available commands.
+>
+> Commands and configuration are stored separately for each server, keeping every community's settings independent.
+
+---
+
+## 📖 General
+
+| Command | Description |
+|---|---|
+| `n!help` | Display the command menu |
+| `n!ping` | Check the bot's response |
+| `n!server` | View server information |
+| `n!profile` | View your profile |
+| `n!rank` | View your XP and level |
+
+## 🛡️ Moderation
+
+| Command | Description |
+|---|---|
+| `n!warn @user [reason]` | Warn a member |
+| `n!warnings @user` | View a member's warning history |
+| `n!clearwarnings @user` | Clear a member's warnings |
+| `n!kick @user [reason]` | Kick a member |
+| `n!ban @user [reason]` | Ban a member |
+| `n!unban userID [reason]` | Unban a user |
+| `n!timeout @user [minutes] [reason]` | Timeout a member |
+| `n!untimeout @user [reason]` | Remove a member's timeout |
+| `n!purge [amount]` | Delete recent messages |
+| `n!cases` | View recent moderation cases |
+
+## ⚙️ Configuration
+
+| Command | Description |
+|---|---|
+| `n!config` | View server configuration |
+| `n!settings` | View server settings |
+| `n!setprefix <prefix>` | Change the server prefix |
+| `n!setchannel <type> #channel` | Configure server channels |
+| `n!setmodrole <role>` | Add a moderator role |
+| `n!automod on\|off\|status` | Manage AutoMod |
+| `n!automod punishment <type>` | Configure AutoMod punishments |
+| `n!automod blockword <phrase>` | Block a specific phrase |
+| `n!automod exemptchannel #channel` | Exempt a channel from AutoMod |
+
+## 💰 Economy
+
+| Command | Description |
+|---|---|
+| `n!balance` | Check your coin balance |
+| `n!daily` | Claim your daily reward |
+| `n!work` | Earn coins |
+| `n!pay @user <amount>` | Send coins to another member |
+| `n!leaderboard` | View the richest members |
+| `n!shop` | Browse the item shop |
+| `n!inventory` | View your inventory |
+| `n!buy <item>` | Purchase an item |
+
+## 🎮 Fun
+
+| Command | Description |
+|---|---|
+| `n!coinflip` | Flip a coin |
+| `n!dice` | Roll a dice |
+
+## 💬 Community
+
+| Command | Description |
+|---|---|
+| `n!suggest <message>` | Submit a suggestion |
+| `n!poll Question \| Option 1 \| Option 2` | Create a poll |
+| `n!report <details>` | Report an issue |
+| `n!announce <message>` | Post a server announcement |
+
+## ✦ NEXUS Community Features
+
+| Command | Description |
+|---|---|
+| `n!ticket open\|close\|list` | Manage private support tickets |
+| `n!custom add\|remove\|list` | Manage custom commands |
+| `n!giveaway create\|enter\|end\|reroll\|list` | Manage giveaways |
+| `n!event create\|join\|leave\|list\|cancel` | Manage community events |
+| `n!starboard setup\|add` | Configure and manage the starboard |
+| `n!poll vote <id> <option>` | Vote in an active poll |
+| `n!achievements [@user]` | View member achievements |
+| `n!xpleaderboard` | View community XP rankings |
+
+---
+
+### ✦ Built for Communities. Powered by NEXUS.
+
+NEXUS brings moderation, engagement and community management together in one place.
+
+**Your community. Your settings. Your NEXUS.**
