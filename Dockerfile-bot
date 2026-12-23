@@ -9,6 +9,6 @@ COPY package.json ./
 RUN pnpm install
 
 COPY bot.js ./
-COPY src/ ./
+COPY src/ ./src
 
 CMD ["pnpm", "start"]
