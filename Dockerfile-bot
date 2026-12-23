@@ -1,0 +1,11 @@
+FROM ghcr.io/pnpm/pnpm
+
+WORKDIR /app
+
+COPY package.json ./
+RUN pnpm install
+
+COPY bot.js ./
+COPY src/ ./
+
+CMD ["pnpm", "start"]
