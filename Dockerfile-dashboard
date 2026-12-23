@@ -1,0 +1,10 @@
+FROM ghcr.io/pnpm/pnpm
+
+WORKDIR /app
+
+COPY dashboard/ ./
+RUN pnpm install
+
+EXPOSE 8787
+
+CMD ["pnpm", "start"]
