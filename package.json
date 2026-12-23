@@ -1,3 +1,4 @@
+
 {
   "name": "NexusBot",
   "version": "3.0.0",
@@ -14,7 +15,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^11.10.0",
+      "version": "11.10.0",
       "onFail": "download"
     }
   },
